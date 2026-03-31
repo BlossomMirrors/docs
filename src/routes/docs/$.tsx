@@ -64,7 +64,7 @@ const clientLoader = browserCollections.docs.createClientLoader({
           <MarkdownCopyButton markdownUrl={markdownUrl} />
           <ViewOptionsPopover
             markdownUrl={markdownUrl}
-            codebergUrl={`https://codeberg.org/${gitConfig.user}/${gitConfig.repo}/src/branch/${gitConfig.branch}/${path}`}
+            codebergUrl={`https://codeberg.org/${gitConfig.user}/${gitConfig.repo}/src/branch/${gitConfig.branch}/content/docs/${path}`}
           />
         </div>
         <DocsBody>
