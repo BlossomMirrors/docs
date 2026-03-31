@@ -1,5 +1,7 @@
 import { type InferPageType, loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+import { flattenTree, getPageTreeRoots } from 'fumadocs-core/page-tree';
+import type { Folder } from 'fumadocs-core/page-tree';
 import { docs } from 'collections/server';
 import { docsContentRoute, docsRoute } from './shared';
 
@@ -8,6 +10,27 @@ export const source = loader({
   baseUrl: docsRoute,
   plugins: [lucideIconsPlugin()],
 });
+
+export interface DocSection {
+  name: string;
+  urlPrefix: string;
+}
+
+export function getDocSections(): DocSection[] {
+  const tree = source.getPageTree();
+  return getPageTreeRoots(tree)
+    .filter((node): node is Folder => 'type' in node && node.type === 'folder')
+    .flatMap((folder) => {
+      const name = typeof folder.name === 'string' ? folder.name : '';
+      if (!name) return [];
+      const items = flattenTree(folder.children);
+      const firstUrl = (folder.index ?? items[0])?.url;
+      if (!firstUrl) return [];
+      const urlPrefix = firstUrl.split('/').slice(0, -1).join('/');
+      if (!urlPrefix) return [];
+      return [{ name, urlPrefix }];
+    });
+}
 
 export function getPageMarkdownUrl(page: InferPageType<typeof source>) {
   const segments = [...page.slugs, 'content.md'];
