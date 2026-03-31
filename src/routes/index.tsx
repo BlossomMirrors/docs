@@ -10,7 +10,7 @@ function Home() {
   return (
     <HomeLayout {...baseOptions()}>
       <div className="flex flex-col items-center justify-center text-center flex-1">
-        <h1 className="font-medium text-xl mb-4">BlossomOS Documentation</h1>
+        <h1 className="font-medium text-xl mb-4">BlossomOS Help Center</h1>
         <Link
           to="/docs/$"
           params={{

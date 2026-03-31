@@ -20,7 +20,7 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "BlossomOS Documentation",
+        title: "BlossomOS Help Center",
       },
     ],
     links: [{ rel: "stylesheet", href: appCss }],
