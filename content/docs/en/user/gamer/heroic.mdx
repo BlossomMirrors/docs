@@ -1,0 +1,116 @@
+---
+title: Heroic Games Launcher
+description: Play Epic Games Store and GOG titles on BlossomOS.
+icon: Lightning
+---
+
+import { storeName } from '@/lib/const';
+
+Heroic is an open-source launcher for Epic Games Store and GOG that runs natively on Linux. No Wine wrapper is needed for the launcher itself.
+
+## Installation
+
+<Cards>
+  <AppstreamCard id="com.heroicgameslauncher.hgl" title="Heroic Games Launcher" description={`Opens ${storeName}`} className="col-span-full" />
+</Cards>
+
+## Supported Stores
+
+<Cards>
+  <Card
+    href="https://store.epicgames.com"
+    title="Epic Games Store"
+    description="Your full Epic library plus a free game every week. Heroic syncs your claimed games automatically."
+    external
+  />
+  <Card
+    href="https://www.gog.com"
+    title="GOG"
+    description="DRM-free games from your GOG account, with cloud save sync and automatic updates."
+    external
+  />
+  <Card
+    href="https://gaming.amazon.com"
+    title="Amazon Prime Gaming"
+    description="Claim and play Prime Gaming titles. Support is experimental."
+    external
+  />
+</Cards>
+
+## Connecting Your Accounts
+
+<Tabs items={["Epic Games", "GOG", "Amazon Prime Gaming"]}>
+  <Tab value="Epic Games">
+    <Steps>
+    <Step>
+    Open **Heroic Games Launcher**
+    </Step>
+    <Step>
+    Click **Log in** next to **Epic Games** in the sidebar
+    </Step>
+    <Step>
+    A browser window opens for you to sign in
+    </Step>
+    <Step>
+    Your library syncs automatically once logged in
+    </Step>
+    </Steps>
+  </Tab>
+  <Tab value="GOG">
+    <Steps>
+    <Step>
+    Open **Heroic Games Launcher**
+    </Step>
+    <Step>
+    Click **Log in** next to **GOG** in the sidebar
+    </Step>
+    <Step>
+    A browser window opens for you to sign in
+    </Step>
+    <Step>
+    Your library syncs automatically. Cloud saves work out of the box for supported titles
+    </Step>
+    </Steps>
+  </Tab>
+  <Tab value="Amazon Prime Gaming">
+    <Steps>
+    <Step>
+    Open **Heroic Games Launcher**
+    </Step>
+    <Step>
+    Click **Log in** next to **Amazon** in the sidebar
+    </Step>
+    <Step>
+    Sign in with your Amazon account in the browser window
+    </Step>
+    </Steps>
+
+    <Callout type="info">
+      Amazon Prime Gaming support in Heroic is experimental. Some titles may not install correctly.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## Proton-GE
+
+For better game compatibility, install **ProtonUp-Qt**, select Heroic as the launcher, and download a Proton-GE version. It will appear in Heroic's Wine settings as a selectable option.
+
+<Cards>
+  <AppstreamCard id="net.davidotek.pupgui2" title="ProtonUp-Qt" description="Downloads and manages Proton-GE for Steam and Heroic. Versions appear automatically in each launcher's compatibility settings." className="col-span-full" />
+</Cards>
+
+## Free Weekly Games
+
+Epic gives away free games every week. Heroic shows them on the home screen and you can claim them without leaving the launcher. Claimed games stay in your library permanently.
+
+## Heroic vs. Lutris for GOG
+
+<Callout type="info">
+  Both Heroic and Lutris can play GOG games. Heroic has native GOG integration with cloud saves and auto-updates, so it works well for most titles. Lutris is worth trying if a specific game needs advanced Wine configuration that Heroic doesn't expose.
+</Callout>
+
+## Compatibility
+
+<Cards>
+  <Card href="./anticheat" title="Compatibility & Anti-Cheat" description="ProtonDB ratings explained, anti-cheat status per game, and which multiplayer games work on Linux." className="col-span-full" />
+</Cards>

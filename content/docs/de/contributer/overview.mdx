@@ -1,0 +1,81 @@
+---
+title: Erste Schritte
+description: Lerne, wie du zu BlossomOS beitragen kannst.
+icon: GitPullRequest
+---
+
+BlossomOS basiert auf **Fedora Linux**. Danke für dein Interesse, beizutragen!
+
+## Was ist BlossomOS?
+
+BlossomOS ist eine Fedora-basierte Desktop-Plattform, die auf digitale Unabhängigkeit und Benutzerfreundlichkeit ausgerichtet ist. Sie wird mit einer angepassten KDE Plasma-Umgebung (**BlossomUI**) und **Arc** ausgeliefert, einem Software-Manager, der die Installation jeder App zu einem Ein-Klick-Erlebnis macht.
+
+## Repositories
+
+<Cards>
+  <Card
+    href="https://codeberg.org/blossomos/docs"
+    title="blossomos/docs"
+    description="Diese Dokumentationsseite. Gebaut mit Fumadocs und TanStack Start."
+    external
+  />
+  <Card
+    href="https://codeberg.org/blossomos/arc"
+    title="blossomos/arc"
+    description="Arc, der BlossomOS Software-Manager und App Store."
+    external
+  />
+  <Card
+    href="https://codeberg.org/blossomos/blossomui"
+    title="blossomos/blossomui"
+    description="BlossomUI, das KDE Plasma-Theme und die Desktop-Konfiguration."
+    external
+  />
+</Cards>
+
+## Voraussetzungen
+
+<Accordions>
+  <Accordion title="Fedora / RPM-Ökosystem">
+    BlossomOS ist Fedora-basiert. Kenntnisse von `dnf` und RPM-Packaging helfen bei Beiträgen auf Systemebene.
+  </Accordion>
+  <Accordion title="Git und Codeberg">
+    Alle Entwicklung wird mit Git verfolgt und auf [Codeberg](https://codeberg.org/blossomos) gehostet. Du brauchst ein Codeberg-Konto, um Pull Requests zu öffnen.
+  </Accordion>
+  <Accordion title="KDE / Qt (für UI-Beiträge)">
+    BlossomUI basiert auf KDE Plasma. Qt- und QML-Kenntnisse sind für Theme- und Widget-Beiträge nötig.
+  </Accordion>
+</Accordions>
+
+## Beitragen
+
+<Steps>
+<Step>
+Das relevante Repository auf Codeberg **forken**
+</Step>
+<Step>
+Deinen Fork **klonen** und die in der `README` des Repos aufgeführten Build-Abhängigkeiten installieren
+</Step>
+<Step>
+Einen **Branch** für dein Feature oder deinen Fix erstellen. Auf eine Sache fokussiert halten
+</Step>
+<Step>
+Änderungen vornehmen und mit einer klaren englischen Commit-Nachricht **committen**
+</Step>
+<Step>
+Einen **Pull Request** auf Codeberg öffnen und beschreiben was du geändert hast und warum
+</Step>
+</Steps>
+
+## Richtlinien
+
+<Callout type="info">
+  - Den bestehenden Code-Stil in jedem Repository befolgen
+  - Commit-Nachrichten auf Englisch
+  - Ein Feature oder Fix pro Pull Request
+  - Dokumentation aktualisieren bei nutzer-sichtbaren Änderungen
+</Callout>
+
+## Fehler melden
+
+Einen Bug gefunden? Eröffne ein Issue im entsprechenden Codeberg-Repository. BlossomOS-Version, Schritte zur Reproduktion und erwartetes Verhalten angeben.

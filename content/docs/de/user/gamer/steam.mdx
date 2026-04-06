@@ -1,0 +1,65 @@
+---
+title: Steam
+description: Steam auf BlossomOS installieren und konfigurieren.
+icon: Steam
+---
+
+import { storeName } from '@/lib/const';
+
+Steam hat die beste Linux-Unterstützung aller Spiele-Launcher, aufgebaut auf **Proton**, das Windows-Spiele nativ unter Linux laufen lässt.
+
+## Installation
+
+<Cards>
+  <AppstreamCard id="com.valvesoftware.steam.desktop" title="Steam" description={`Öffnet ${storeName}`} className="col-span-full" />
+</Cards>
+
+## Proton-Version wechseln
+
+Proton ist standardmäßig aktiv. Falls ein Spiel Probleme hat, probiere eine andere Proton-Version. **Proton-GE** ist ein Community-Build mit zusätzlichen Patches und Media-Codecs, der oft Spiele repariert, mit denen das offizielle Proton Schwierigkeiten hat.
+
+<Tabs items={["Pro Spiel", "Alle Spiele (Global)"]}>
+  <Tab value="Pro Spiel">
+    <Steps>
+    <Step>
+    Rechtsklick auf das Spiel in der Bibliothek und **Eigenschaften** öffnen
+    </Step>
+    <Step>
+    Den Tab **Kompatibilität** öffnen
+    </Step>
+    <Step>
+    **Bestimmtes Steam-Play-Kompatibilitätstool erzwingen** aktivieren
+    </Step>
+    <Step>
+    Eine Version aus dem Dropdown wählen. Zuerst **Proton Experimental** ausprobieren, dann **Proton-GE** wenn das nicht hilft
+    </Step>
+    </Steps>
+  </Tab>
+  <Tab value="Alle Spiele (Global)">
+    <Steps>
+    <Step>
+    **Steam** öffnen und zu **Einstellungen** gehen
+    </Step>
+    <Step>
+    Unter **Kompatibilität** **Steam Play für alle anderen Titel aktivieren**
+    </Step>
+    <Step>
+    Eine Standard-Proton-Version aus dem Dropdown wählen
+    </Step>
+    </Steps>
+
+    Pro-Spiel-Einstellungen haben immer Vorrang vor der globalen Einstellung.
+  </Tab>
+</Tabs>
+
+**ProtonUp-Qt** installieren, um Proton-GE-Versionen herunterzuladen und zu verwalten.
+
+<Cards>
+  <AppstreamCard id="net.davidotek.pupgui2" title="ProtonUp-Qt" description="Proton-GE-Versionen für Steam und Heroic herunterladen und verwalten. Versionen erscheinen automatisch in Steams Kompatibilitätstool-Liste." className="col-span-full" />
+</Cards>
+
+## Kompatibilität
+
+<Cards>
+  <Card href="./anticheat" title="Kompatibilität & Anti-Cheat" description="ProtonDB-Bewertungen erklärt, Anti-Cheat-Status pro Spiel und welche Multiplayer-Spiele unter Linux funktionieren." className="col-span-full" />
+</Cards>

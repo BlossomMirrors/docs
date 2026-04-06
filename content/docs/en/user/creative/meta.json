@@ -1,0 +1,6 @@
+{
+  "title": "Creative Work",
+  "description": "Guide for creative work on BlossomOS",
+  "root": true,
+  "pages": ["overview"]
+}

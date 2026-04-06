@@ -1,0 +1,6 @@
+{
+  "title": "BlossomOS Mitwirken",
+  "description": "Leitfaden für BlossomOS-Entwickler",
+  "root": true,
+  "pages": ["overview", "ai-guidelines"]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "BlossomOS Contributing",
+  "description": "Contributor guide for BlossomOS developers",
+  "root": true,
+  "pages": ["overview", "ai-guidelines"]
+}

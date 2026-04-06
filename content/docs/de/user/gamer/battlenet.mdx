@@ -1,0 +1,43 @@
+---
+title: Battle.net
+description: Den Battle.net-Launcher auf BlossomOS mit Lutris ausführen.
+icon: Sword
+---
+
+import { storeName } from '@/lib/const';
+
+Battle.net hat keine native Linux-Version. Du kannst es über Lutris starten, das Wine einrichtet und alles automatisch konfiguriert.
+
+## Was du brauchst
+
+<Cards>
+  <AppstreamCard id="net.lutris.Lutris" title="Lutris" description={`Öffnet ${storeName}`} className="col-span-full" />
+</Cards>
+
+## Battle.net installieren
+
+<Steps>
+<Step>
+Die [Battle.net-Seite auf Lutris](https://lutris.net/games/battlenet/) öffnen und neben dem **Wine Standard**-Eintrag auf **Installieren** klicken
+</Step>
+<Step>
+Lutris öffnet sich und richtet Wine und das Prefix automatisch ein
+</Step>
+<Step>
+Mit dem Blizzard-Konto einloggen und Spiele wie gewohnt installieren
+</Step>
+</Steps>
+
+## Spielekompatibilität
+
+<Cards>
+  <Card href="./anticheat" title="Kompatibilität & Anti-Cheat" description="ProtonDB-Bewertungen erklärt, Anti-Cheat-Status pro Spiel und welche Multiplayer-Spiele unter Linux funktionieren." className="col-span-full" />
+</Cards>
+
+## Problemlösung
+
+Falls der Launcher nicht startet oder sich nicht aktualisiert, eine andere Wine-GE-Version in Lutris ausprobieren. **ProtonUp-Qt** ermöglicht das Herunterladen und Verwalten von Wine-GE-Versionen.
+
+<Cards>
+  <AppstreamCard id="net.davidotek.pupgui2" title="ProtonUp-Qt" description="Wine-GE- und Proton-GE-Versionen für Lutris und andere Launcher herunterladen und verwalten." className="col-span-full" />
+</Cards>

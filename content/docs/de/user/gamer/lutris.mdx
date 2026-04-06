@@ -1,0 +1,84 @@
+---
+title: Lutris
+description: Beliebige Spiele auf BlossomOS mit Lutris ausführen.
+icon: Play
+---
+
+import { storeName } from '@/lib/const';
+
+Lutris ist ein universeller Spiele-Manager, der Spiele aus fast jeder Quelle installieren und konfigurieren kann. Wine, Runner und Emulatoren werden automatisch über Community-gepflegte Installationsskripte verwaltet.
+
+## Installation
+
+<Cards>
+  <AppstreamCard id="net.lutris.Lutris" title="Lutris" description={`Öffnet ${storeName}`} className="col-span-full" />
+</Cards>
+
+## Wofür Lutris gut ist
+
+<Cards>
+  <Card
+    href="https://lutris.net"
+    title="Battle.net"
+    description="World of Warcraft, Diablo IV, Overwatch 2 und andere Blizzard-Titel. Lutris hat gepflegte Installationsskripte für alle."
+    external
+  />
+  <Card
+    href="https://lutris.net"
+    title="EA App & Origin"
+    description="EA-Titel, die nicht auf Steam sind. Lutris-Skripte richten den Launcher automatisch ein."
+    external
+  />
+  <Card
+    href="https://lutris.net"
+    title="Ubisoft Connect"
+    description="Ubisoft-Spiele außerhalb von Steam. Lutris verwaltet den Ubisoft Connect-Launcher."
+    external
+  />
+  <Card
+    href="https://lutris.net"
+    title="GOG-Spiele"
+    description="DRM-freie Titel von GOG. Alternative zu Heroic mit mehr Wine-Kontrolle."
+    external
+  />
+</Cards>
+
+## Installationsskripte
+
+Lutris-Community-Skripte konfigurieren Wine automatisch, stellen die richtige Runtime ein und wenden bekannte Fixes für Hunderte von Spielen an. Durchsuche und installiere direkt von [lutris.net](https://lutris.net). Ein Klick auf **Installieren** öffnet Lutris und startet die Einrichtung.
+
+## Runner
+
+<Accordions>
+  <Accordion title="Wine: Allgemeine Windows-Spiele und Apps">
+    Der häufigste Runner. Lutris verwaltet Wine-Versionen automatisch, keine Einrichtung nötig.
+  </Accordion>
+  <Accordion title="Wine-GE: Wine mit Proton-Patches">
+    Ideal für neuere Windows-Spiele. Verwendet die gleichen Proton-Patches wie Steam, aber außerhalb von Steam.
+  </Accordion>
+  <Accordion title="DOSBox: Alte DOS-Spiele">
+    Für klassische PC-Spiele aus den 80ern und 90ern.
+  </Accordion>
+  <Accordion title="ScummVM: Klassische Adventure-Spiele">
+    LucasArts, Sierra und andere Point-and-Click-Adventures.
+  </Accordion>
+  <Accordion title="RetroArch und eigenständige Emulatoren">
+    RPCS3 (PS3), PPSSPP (PSP), Dolphin (GameCube/Wii), Citra (3DS) und viele mehr. Alle über Lutris verwaltbar.
+  </Accordion>
+</Accordions>
+
+## Emulation
+
+Für Emulation deckt **RetroArch** Hunderte von Konsolen in einer einzigen App ab.
+
+<Cards>
+  <AppstreamCard id="org.libretro.RetroArch" title="RetroArch" description="Multi-System-Emulator der Hunderte von Konsolen in einer App abdeckt." className="col-span-full" />
+</Cards>
+
+<Callout type="info">
+  Bevor du Zeit damit verbringst, ein Windows-Spiel in Lutris zu konfigurieren, prüfe zuerst ob es auf Steam ist. Steam mit Proton ist normalerweise einfacher zum Laufen zu bringen.
+</Callout>
+
+<Cards>
+  <Card href="./anticheat" title="Kompatibilität & Anti-Cheat" description="ProtonDB-Bewertungen erklärt, Anti-Cheat-Status pro Spiel und welche Multiplayer-Spiele unter Linux funktionieren." className="col-span-full" />
+</Cards>

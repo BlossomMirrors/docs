@@ -1,0 +1,82 @@
+---
+title: Kompatibilität & Anti-Cheat
+description: Spielekompatibilität prüfen, ProtonDB-Bewertungen erklärt und eine Übersicht aller wichtigen Anti-Cheat-Systeme.
+icon: ShieldCheck
+---
+
+## Vor dem Kauf prüfen
+
+<Cards>
+  <Card
+    href="https://www.protondb.com"
+    title="ProtonDB"
+    description="Community-Berichte wie gut jedes Spiel über Proton läuft."
+    external
+    icon={<img src="https://www.protondb.com/favicon.ico" width="16" height="16" alt="" />}
+  />
+  <Card
+    href="https://areweanticheatyet.com"
+    title="Are We Anti-Cheat Yet?"
+    description="Anti-Cheat-Kompatibilitätstracker pro Spiel für Linux."
+    external
+    icon={<img src="https://areweanticheatyet.com/icon.webp" width="16" height="16" alt="" />}
+  />
+</Cards>
+
+<ProtonDBSearch placeholder="Spiel auf ProtonDB suchen..." />
+
+<Accordions>
+  <Accordion title="Platinum: Funktioniert sofort">
+    Keine Anpassungen nötig. Starten und spielen.
+  </Accordion>
+  <Accordion title="Gold: Funktioniert mit kleinen Anpassungen">
+    Benötigt meist nur eine bestimmte Proton-Version oder eine Start-Option. Die ProtonDB-Kommentare erklären genau was zu tun ist.
+  </Accordion>
+  <Accordion title="Silver: Läuft mit Problemen">
+    Spielbar, aber mit Abstürzen, fehlendem Audio oder grafischen Fehlern zu rechnen.
+  </Accordion>
+  <Accordion title="Bronze: Erhebliche Probleme">
+    Läuft, aber kaum genießbar. ProtonDB auf Workarounds prüfen.
+  </Accordion>
+  <Accordion title="Borked: Läuft nicht">
+    Meist durch Kernel-Level Anti-Cheat verursacht, das keinen Linux-Support hat.
+  </Accordion>
+</Accordions>
+
+## Anti-Cheat
+
+Die meisten Spiele funktionieren unter Linux über Proton ohne Probleme. Die wenigen, die es nicht tun, scheitern fast immer an Anti-Cheat.
+
+### EasyAntiCheat und BattlEye
+
+Beide unterstützen Linux nativ. Laut Epics eigener Dokumentation muss ein Entwickler dafür nur die Linux-Unterstützung im Developer-Portal aktivieren und eine vorgefertigte Linux-Binary mit dem Spiel ausliefern. Das ist der gesamte Aufwand auf ihrer Seite.
+
+<Callout type="info" title="Linux nicht zu unterstützen ist eine bewusste Entscheidung">
+  Manche Entwickler haben das aktiviert und ihre Spiele funktionieren unter Linux problemlos. Andere nicht, nicht weil es technisch schwierig wäre, sondern weil sie Linux nicht als Priorität sehen, keine zusätzliche Plattform pflegen möchten, oder glauben dass Linux für Anti-Cheat-Zwecke nicht sicher genug ist.
+</Callout>
+
+<Cards>
+  <Card
+    href="https://dev.epicgames.com/docs/epic-online-services/trust-and-safety/anti-cheat-interfaces/anti-cheat-interfaces#linux-wine-and-proton-support"
+    title="EasyAntiCheat: Linux, Wine and Proton Support"
+    description="Epics offizielle Dokumentation erklärt was Entwickler tun müssen, um Linux-Support für EasyAntiCheat zu aktivieren."
+    external
+    className="col-span-full"
+  />
+</Cards>
+
+### Kernel-Level Anti-Cheat
+
+<Callout type="warn" title="Funktioniert nicht unter Linux">
+  Kernel-Level Anti-Cheat-Systeme laufen als Treiber im Windows-Kernel. Linux kann keine Windows-Kernel-Treiber laden und kein Kompatibilitätslayer kann das ändern. Spiele mit Vanguard oder Ricochet laufen nicht unter Linux.
+</Callout>
+
+### Übersicht
+
+| Anti-Cheat | Genutzt von | Linux-Support |
+|---|---|---|
+| [EasyAntiCheat](https://easy.ac) | Apex Legends, Rust, Dead by Daylight, viele weitere | Opt-in pro Spiel. Funktioniert wenn der Entwickler es aktiviert |
+| [BattlEye](https://www.battleye.com) | PUBG, Rainbow Six Siege, DayZ, andere | Opt-in pro Spiel. Funktioniert wenn der Entwickler es aktiviert |
+| [Vanguard](https://playvalorant.com) | Valorant, League of Legends | Nein. Kernel-Level Windows-Treiber |
+| [Ricochet](https://www.callofduty.com) | Call of Duty-Reihe | Nein. Kernel-Level Windows-Treiber |
+| [GameGuard](https://nprotect.com) | Verschiedene koreanische MMOs | Nein. Kein Linux-Support |

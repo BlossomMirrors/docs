@@ -1,0 +1,65 @@
+---
+title: Steam
+description: Install and configure Steam on BlossomOS.
+icon: Steam
+---
+
+import { storeName } from '@/lib/const';
+
+Steam has the best Linux game support of any launcher, built around **Proton** which lets Windows games run natively on Linux.
+
+## Installation
+
+<Cards>
+  <AppstreamCard id="com.valvesoftware.steam.desktop" title="Steam" description={`Opens ${storeName}`} className="col-span-full" />
+</Cards>
+
+## Changing the Proton Version
+
+Proton is active by default. If a game has issues, try switching the Proton version. **Proton-GE** is a community build with extra patches and media codecs that often fixes games the official Proton can't handle.
+
+<Tabs items={["Per Game", "All Games (Global)"]}>
+  <Tab value="Per Game">
+    <Steps>
+    <Step>
+    Right-click the game in your library and open **Properties**
+    </Step>
+    <Step>
+    Go to the **Compatibility** tab
+    </Step>
+    <Step>
+    Check **Force the use of a specific Steam Play compatibility tool**
+    </Step>
+    <Step>
+    Pick a version from the dropdown. Try **Proton Experimental** first, then **Proton-GE** if that doesn't help
+    </Step>
+    </Steps>
+  </Tab>
+  <Tab value="All Games (Global)">
+    <Steps>
+    <Step>
+    Open **Steam** and go to **Settings**
+    </Step>
+    <Step>
+    Under **Compatibility**, enable **Steam Play for all other titles**
+    </Step>
+    <Step>
+    Pick a default Proton version from the dropdown
+    </Step>
+    </Steps>
+
+    Per-game overrides always take priority over the global setting.
+  </Tab>
+</Tabs>
+
+Install **ProtonUp-Qt** to download and manage Proton-GE versions.
+
+<Cards>
+  <AppstreamCard id="net.davidotek.pupgui2" title="ProtonUp-Qt" description="Download and manage Proton-GE versions for Steam and Heroic. Versions appear automatically in Steam's compatibility tool list." className="col-span-full" />
+</Cards>
+
+## Compatibility
+
+<Cards>
+  <Card href="./anticheat" title="Compatibility & Anti-Cheat" description="ProtonDB ratings explained, anti-cheat status per game, and which multiplayer games work on Linux." className="col-span-full" />
+</Cards>

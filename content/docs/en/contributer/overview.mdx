@@ -1,0 +1,81 @@
+---
+title: Getting Started
+description: Learn how to contribute to BlossomOS.
+icon: GitPullRequest
+---
+
+BlossomOS is based on **Fedora Linux**. Thank you for your interest in contributing!
+
+## What is BlossomOS?
+
+BlossomOS is a Fedora-based desktop platform built around digital independence and ease of use. It ships with a customized KDE Plasma environment (**BlossomUI**) and **Arc**, a software manager that makes installing any app a one-click experience.
+
+## Repositories
+
+<Cards>
+  <Card
+    href="https://codeberg.org/blossomos/docs"
+    title="blossomos/docs"
+    description="This documentation site. Built with Fumadocs and TanStack Start."
+    external
+  />
+  <Card
+    href="https://codeberg.org/blossomos/arc"
+    title="blossomos/arc"
+    description="Arc, the BlossomOS software manager and app store."
+    external
+  />
+  <Card
+    href="https://codeberg.org/blossomos/blossomui"
+    title="blossomos/blossomui"
+    description="BlossomUI, the KDE Plasma theme and desktop configuration."
+    external
+  />
+</Cards>
+
+## Prerequisites
+
+<Accordions>
+  <Accordion title="Fedora / RPM ecosystem">
+    BlossomOS is Fedora-based. Familiarity with `dnf` and RPM packaging helps for system-level contributions.
+  </Accordion>
+  <Accordion title="Git and Codeberg">
+    All development is tracked with Git and hosted on [Codeberg](https://codeberg.org/blossomos). You'll need a Codeberg account to open pull requests.
+  </Accordion>
+  <Accordion title="KDE / Qt (for UI contributions)">
+    BlossomUI is built on KDE Plasma. Qt and QML knowledge is needed for theme and widget contributions.
+  </Accordion>
+</Accordions>
+
+## Contributing
+
+<Steps>
+<Step>
+**Fork** the relevant repository on Codeberg
+</Step>
+<Step>
+**Clone** your fork and install the build dependencies listed in the repo's `README`
+</Step>
+<Step>
+**Create a branch** for your feature or fix. Keep it focused on one thing
+</Step>
+<Step>
+Make your changes and **commit** with a clear English commit message
+</Step>
+<Step>
+**Open a pull request** on Codeberg and describe what you changed and why
+</Step>
+</Steps>
+
+## Guidelines
+
+<Callout type="info">
+  - Follow the existing code style in each repository
+  - Commit messages in English
+  - One feature or fix per pull request
+  - Update documentation when changing user-facing behavior
+</Callout>
+
+## Reporting Issues
+
+Found a bug? Open an issue in the relevant Codeberg repository. Include the BlossomOS version, steps to reproduce, and what you expected to happen.
