@@ -30,13 +30,14 @@ import { staticFunctionMiddleware } from "@tanstack/start-static-server-function
 import { getDocSections, type DocSection } from "@/lib/source";
 
 const loadSections = createServerFn({ method: "GET" })
+  .inputValidator((locale: string) => locale)
   .middleware([staticFunctionMiddleware])
-  .handler((): DocSection[] => getDocSections());
+  .handler(({ data: locale }): DocSection[] => getDocSections(locale));
 
-function initOrama() {
+function initOrama(language: string) {
   return create({
     schema: { _: "string" },
-    language: "english",
+    language,
   });
 }
 
@@ -46,8 +47,8 @@ export default function DefaultSearchDialog({ open, onOpenChange }: SharedProps)
   const [sections, setSections] = useState<DocSection[]>([]);
 
   useEffect(() => {
-    loadSections().then(setSections).catch(() => {});
-  }, []);
+    loadSections({ data: locale ?? "en" }).then(setSections).catch(() => {});
+  }, [locale]);
 
   const defaultTag = useMemo(
     () =>
@@ -65,9 +66,10 @@ export default function DefaultSearchDialog({ open, onOpenChange }: SharedProps)
     if (open) setActivePrefix(defaultTag);
   }, [open, defaultTag]);
 
+  const oramaLanguage = locale === "de" ? "german" : "english";
   const { search, setSearch, query } = useDocsSearch({
     type: "static",
-    initOrama,
+    initOrama: () => initOrama(oramaLanguage),
     locale,
   });
 
@@ -76,10 +78,7 @@ export default function DefaultSearchDialog({ open, onOpenChange }: SharedProps)
   const filteredItems = useMemo<SearchItemType[] | null>(() => {
     if (!query.data || query.data === "empty") return null;
     if (!activePrefix) return query.data;
-    return query.data.filter(
-      (item) =>
-        item.type === "action" || item.url.startsWith(activePrefix),
-    );
+    return query.data.filter((item) => item.url.startsWith(activePrefix));
   }, [query.data, activePrefix]);
 
   return (

@@ -1,14 +1,16 @@
 import { type InferPageType, loader } from 'fumadocs-core/source';
-import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import { flattenTree, getPageTreeRoots } from 'fumadocs-core/page-tree';
 import type { Folder } from 'fumadocs-core/page-tree';
 import { docs } from 'collections/server';
 import { docsContentRoute, docsRoute } from './shared';
+import { i18n } from './i18n';
+import { phosphorIconsPlugin } from './phosphor-icons';
 
 export const source = loader({
+  i18n,
   source: docs.toFumadocsSource(),
   baseUrl: docsRoute,
-  plugins: [lucideIconsPlugin()],
+  plugins: [phosphorIconsPlugin()],
 });
 
 export interface DocSection {
@@ -16,8 +18,8 @@ export interface DocSection {
   urlPrefix: string;
 }
 
-export function getDocSections(): DocSection[] {
-  const tree = source.getPageTree();
+export function getDocSections(locale?: string): DocSection[] {
+  const tree = source.getPageTree(locale);
   return getPageTreeRoots(tree)
     .filter((node): node is Folder => 'type' in node && node.type === 'folder')
     .flatMap((folder) => {
