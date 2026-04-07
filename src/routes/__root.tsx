@@ -1,6 +1,7 @@
 import {
   createRootRoute,
   HeadContent,
+  Link,
   Outlet,
   Scripts,
   useParams,
@@ -10,6 +11,13 @@ import appCss from "@/styles/app.css?url";
 import { RootProvider } from "fumadocs-ui/provider/tanstack";
 import SearchDialog from "@/components/search";
 import { i18nUI } from "@/lib/layout.shared";
+
+function DocsLink({ href, ...props }: React.ComponentProps<"a">) {
+  if (href && (href.startsWith("./") || href.startsWith("../"))) {
+    return <a href={href} {...props} />;
+  }
+  return <Link to={href as string} {...(props as object)} />;
+}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -40,6 +48,7 @@ function RootComponent() {
       </head>
       <body className="flex flex-col min-h-screen">
         <RootProvider
+          components={{ Link: DocsLink }}
           i18n={i18nUI.provider(lang)}
           search={{
             SearchDialog,

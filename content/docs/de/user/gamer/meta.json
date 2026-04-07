@@ -1,6 +1,6 @@
 {
   "title": "Gaming",
   "description": "Anleitungen für PC-Gamer auf BlossomOS",
-  "root": true,
-  "pages": ["overview", "steam", "lutris", "heroic", "battlenet", "hoyoplay", "anticheat", "drives"]
+  "root": false,
+  "pages": ["overview", "steam", "lutris", "heroic", "battlenet", "hoyoplay", "anticheat"]
 }
