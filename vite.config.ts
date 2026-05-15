@@ -3,11 +3,17 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "fumadocs-mdx/vite";
-import { nitro } from "nitro/vite";
 
 export default defineConfig({
   server: {
     port: 3000,
+  },
+  environments: {
+    client: {
+      build: {
+        outDir: "dist",
+      },
+    },
   },
   plugins: [
     mdx(await import("./source.config")),
@@ -16,32 +22,22 @@ export default defineConfig({
       spa: {
         enabled: true,
         prerender: {
-          enabled: true,
-          crawlLinks: true,
+          outputPath: "/index",
         },
       },
-
+      prerender: {
+        enabled: true,
+      },
       pages: [
-        {
-          path: "/en/docs",
-        },
-        {
-          path: "/de/docs",
-        },
-        {
-          path: "/api/search",
-        },
-        {
-          path: "llms-full.txt",
-        },
-        {
-          path: "llms.txt",
-        },
+        { path: "/" },
+        { path: "/en/docs" },
+        { path: "/de/docs" },
+        { path: "/api/search" },
+        { path: "llms-full.txt" },
+        { path: "llms.txt" },
       ],
     }),
     react(),
-    // please see https://tanstack.com/start/latest/docs/framework/react/guide/hosting#nitro for guides on hosting
-    nitro(),
   ],
   optimizeDeps: {
     exclude: ["fumadocs-ui", "fumadocs-core"],

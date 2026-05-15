@@ -8,18 +8,17 @@ import {
 } from "fumadocs-ui/components/ui/popover";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import { cn } from "@/lib/cn";
-import { ChevronDown, ExternalLink, Text } from "lucide-react";
-import { CodebergIcon } from "@/components/icons/codeberg";
+import { ChevronDown, ExternalLink, Text, GitMerge } from "lucide-react";
 
 interface ViewOptionsProps {
   markdownUrl?: string;
-  codebergUrl?: string;
+  gitUrl?: string;
   className?: string;
 }
 
 export function ViewOptionsPopover({
   markdownUrl,
-  codebergUrl,
+  gitUrl,
   className,
 }: ViewOptionsProps) {
   const pathname = usePathname();
@@ -31,10 +30,10 @@ export function ViewOptionsPopover({
         : new URL(pathname, window.location.origin).toString();
 
     return [
-      codebergUrl && {
-        title: "Open in Codeberg",
-        href: codebergUrl,
-        icon: <CodebergIcon />,
+      gitUrl && {
+        title: "Open in Blossom Git",
+        href: gitUrl,
+        icon: <GitMerge />,
       },
       markdownUrl && {
         title: "View as Markdown",
@@ -46,7 +45,7 @@ export function ViewOptionsPopover({
       href: string;
       icon: React.ReactNode;
     }[];
-  }, [codebergUrl, markdownUrl, pathname]);
+  }, [gitUrl, markdownUrl, pathname]);
 
   if (items.length === 0) return null;
 
