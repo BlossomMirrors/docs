@@ -25,7 +25,7 @@ steps:
     environment:
       <<: *ftp_env
     commands:
-      - apk add --no-cache jq
+      - apk add --no-cache jq curl
       - |
         ftp_delete() {
           local path="${1:-/}"
