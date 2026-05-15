@@ -1,11 +1,10 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { appName, gitConfig } from "./shared";
-import { CodebergIcon } from "@/components/icons/codeberg";
 import { i18n } from "@/lib/i18n";
 import { defineI18nUI } from "fumadocs-ui/i18n";
 import { ThemeSwitch } from "fumadocs-ui/layouts/shared/slots/theme-switch";
 import { LanguageSelect } from "fumadocs-ui/layouts/shared/slots/language-select";
-import { Languages } from "lucide-react";
+import { GitMerge, Languages } from "lucide-react";
 import type { ThemeSwitchProps } from "fumadocs-ui/layouts/shared/slots/theme-switch";
 
 export const i18nUI = defineI18nUI(i18n, {
@@ -56,10 +55,10 @@ export function baseOptions(locale?: string): BaseLayoutProps {
     links: [
       {
         type: "icon",
-        url: `https://codeberg.org/${gitConfig.user}/${gitConfig.repo}`,
+        url: `https://git.blossomos.org/${gitConfig.user}/${gitConfig.repo}`,
         text: "Codeberg",
         label: "Codeberg",
-        icon: <CodebergIcon />,
+        icon: <GitMerge />,
         external: true,
       },
     ],
