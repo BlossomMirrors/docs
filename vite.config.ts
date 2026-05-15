@@ -23,7 +23,10 @@ export default defineConfig({
 
       pages: [
         {
-          path: "/docs",
+          path: "/en/docs",
+        },
+        {
+          path: "/de/docs",
         },
         {
           path: "/api/search",
@@ -45,8 +48,5 @@ export default defineConfig({
   },
   resolve: {
     tsconfigPaths: true,
-    alias: {
-      tslib: "tslib/tslib.es6.js",
-    },
   },
 });
